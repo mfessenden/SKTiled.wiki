@@ -1,11 +1,10 @@
-# Getting Started
-
 - [Requirements](#requirements)
     - [Swift 4](#swift-4)
 - [Installation](#installation)
     - [Framework Installation](#framework-installation)
     - [Carthage Installation](#carthage-installation)
     - [CocoaPods Installation](#cocoapods-installation)
+    - [Building with Xcode 8](#building-with-xcode-8)
 - [Adding Tiled Assets to Xcode](#adding-tiled-assets-to-xcode)
     - [Referenced Assets](#referenced-assets)
 
@@ -29,20 +28,20 @@ For use with **Swift 4**, please check out the [Swift 4 branch][swift4-url].
 
 The **SKTiled** project contains four targets; two are demo applications for iOS & macOS. These are included to let you quickly test your own content, or simple play around with the included demo files. The other two are frameworks for use in your own projects.
 
-![Project Schemes](images/project-schemes.png)
+![Project Schemes](https://mfessenden.github.io/SKTiled/images/project-schemes.png)
 
 To use the frameworks, build one or both of the targets and add them to your project. Make sure the *Minimum Deployment Target* is set correctly for your project (iOS9+/macOS 10.12+).
 
 
 ## Framework Installation
 
-![adding framework](images/framework.png)
+![adding framework](https://mfessenden.github.io/SKTiled/images/framework.png)
 
 After building the framework(s), you'll need to add them to your project. Select your target, and add the framework to the *Embedded Binaries* and *Linked Frameworks and Libraries* sections of the *General* tab. You'll also need to make sure it is linked in the *Build Phases > Embed Frameworks* section.
 
-![framework linking](images/link_binary.png)
+![framework linking](https://mfessenden.github.io/SKTiled/images/link_binary.png)
 
-![framework embed](images/links.png)
+![framework embed](https://mfessenden.github.io/SKTiled/images/links.png)
 
 
 ## Carthage Installation
@@ -62,7 +61,7 @@ To build for a specific platform, use the `platform` argument in your build comm
 
 Once you've run the build command frameworks are built, you'll find a **Carthage** directory in the root of your project. The frameworks are located in the **Carthage/Build/$PLATFORM_NAME** directories, simply install them as described in the [framework installation](#framework-installation) section above.
 
-![Carthage Directories](images/carthage_directories.png)
+![Carthage Directories](https://mfessenden.github.io/SKTiled/images/carthage_directories.png)
 
 See the [Carthage](https://github.com/Carthage/Carthage) home page for help and additional build instructions.
 
@@ -103,6 +102,13 @@ CocoaPods will create an **.xcworkspace** file with the name of your project. Op
 
 See the [CocoaPods](https://cocoapods.org) home page for help and additional instructions.
 
+## Building with Xcode 8
+
+Xcode 8 requires zlib to be linked to the project. Add a link to the zlib directory for all targets:
+
+*Project > Build Settings > Swift Compiler - Search Paths > Import Paths*
+
+![Linking zlib][zlib-include-img]
 
 ## Adding Tiled Assets to Xcode
 
@@ -137,17 +143,17 @@ if let tilemap = SKTilemap.load(tmxFile: "MyTilemap.tmx", inDirectory: "Tiled") 
 This will allow you more flexibility organizing your project, but be careful that your maps don't reference files above the referenced folder.
 
 
-Next: [Setting Up Your Scenes](scenes.html) - [Index](Tutorial.html)
 
 
 <!--- Images --->
 
-[assets-finder-img]:images/assets-finder.png
-[xcode-add-assets-img]:images/xcode-add-assets-group.png
-[xcode-assets-group-img]:images/xcode-assets-group.png
-[xcode-assets-ref-img]:images/xcode-assets-referenced.png
-[xcode-add-assets-ref-img]:images/xcode-add-assets-reference.png
-[assets-finder-img]:images/assets-finder.png
+[assets-finder-img]:https://mfessenden.github.io/SKTiled/images/assets-finder.png
+[xcode-add-assets-img]:https://mfessenden.github.io/SKTiled/images/xcode-add-assets-group.png
+[xcode-assets-group-img]:https://mfessenden.github.io/SKTiled/images/xcode-assets-group.png
+[xcode-assets-ref-img]:https://mfessenden.github.io/SKTiled/images/xcode-assets-referenced.png
+[xcode-add-assets-ref-img]:https://mfessenden.github.io/SKTiled/images/xcode-add-assets-reference.png
+[assets-finder-img]:https://mfessenden.github.io/SKTiled/images/assets-finder.png
+[zlib-include-img]:https://mfessenden.github.io/SKTiled/images/zlib-include.png
 
 <!--- URLs --->
 
