@@ -1,5 +1,3 @@
-# Getting Started
-
 - [Requirements](#requirements)
     - [Swift 4](#swift-4)
 - [Installation](#installation)
